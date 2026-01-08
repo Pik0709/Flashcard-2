@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flashcards</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f6ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.card {
+  background: white;
+  width: 90%;
+  max-width: 350px;
+  height: 220px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: transform 0.4s;
+}
+
+.card:active {
+  transform: scale(0.97);
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #4a6cff;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <div class="card" onclick="flipCard()" id="card">
+    Loading...
+  </div>
+  <button onclick="nextCard()">Next Card</button>
+</div>
+
+<script>
+const cards = [
+  { front: "What is photosynthesis?", back: "Process where plants make glucose using sunlight" },
+  { front: "What is the powerhouse of the cell?", back: "Mitochondria" },
+  { front: "What is Krebs cycle?", back: "A cycle that produces NADH, FADH₂ and ATP" },
+  { front: "Why is oxygen important?", back: "It regenerates NAD⁺ and FAD for respiration" }
+];
+
+let shuffledCards = [];
+let currentIndex = 0;
+let showingFront = true;
+
+function shuffle(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+}
+
+function loadCards() {
+  shuffledCards = [...cards];
+  shuffle(shuffledCards);
+  currentIndex = 0;
+  showFront();
+}
+
+function showFront() {
+  showingFront = true;
+  document.getElementById("card").innerText =
+    shuffledCards[currentIndex].front;
+}
+
+function flipCard() {
+  const card = document.getElementById("card");
+  if (showingFront) {
+    card.innerText = shuffledCards[currentIndex].back;
+  } else {
+    card.innerText = shuffledCards[currentIndex].front;
+  }
+  showingFront = !showingFront;
+}
+
+function nextCard() {
+  currentIndex++;
+  if (currentIndex >= shuffledCards.length) {
+    loadCards(); // reshuffle when finished
+  } else {
+    showFront();
+  }
+}
+
+loadCards();
+</script>
+</body>
+</html>
+<script>
+const segments = {
+  segment1: [
+    { front: "What is photosynthesis?", back: "Process where plants make glucose using sunlight" },
+    { front: "Where does photosynthesis occur?", back: "Chloroplast" }
+  ],
+  segment2: [
+    { front: "What is glycolysis?", back: "Breakdown of glucose in cytoplasm" },
+    { front: "ATP stands for?", back: "Adenosine triphosphate" }
+  ],
+  segment3: [
+    { front: "What is Krebs cycle?", back: "Produces NADH, FADH₂ and ATP" },
+    { front: "Where does Krebs cycle occur?", back: "Mitochondrial matrix" }
+  ],
+  segment4: [
+    { front: "Why is oxygen important?", back: "Regenerates NAD⁺ and FAD" },
+    { front: "What is oxidative phosphorylation?", back: "ATP production using electron transport chain" }
+  ]
+};
+
+let currentCards = [];
+let currentIndex = 0;
+let showingFront = true;
+
+function shuffle(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+}
+
+function loadSegment(segmentKey) {
+  currentCards = [...segments[segmentKey]];
+  shuffle(currentCards);
+  currentIndex = 0;
+  showFront();
+}
+
+function showFront() {
+  showingFront = true;
+  document.getElementById("card").innerText =
+    currentCards[currentIndex].front;
+}
+
+function flipCard() {
+  const card = document.getElementById("card");
+  card.innerText = showingFront
+    ? currentCards[currentIndex].back
+    : currentCards[currentIndex].front;
+  showingFront = !showingFront;
+}
+
+function nextCard() {
+  currentIndex++;
+  if (currentIndex >= currentCards.length) {
+    shuffle(currentCards);
+    currentIndex = 0;
+  }
+  showFront();
+}
+</script>
